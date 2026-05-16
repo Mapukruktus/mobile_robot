@@ -1,0 +1,234 @@
+<?xml version="1.0"?>
+<robot name="r1" xmlns:xacro="https://www.ros.org/wiki/xacro">
+
+  <xacro:property name="black" value="1 1 1 1" />
+
+  <link name="base_footprint" />
+
+  <!-- Link body -->
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint" />
+    <child link="body" />
+    <origin xyz="0 0 0.5" rpy="0 0 0" />
+  </joint>
+
+  <link name="body">
+    <inertial>
+      <origin xyz="-0.0554285 0.0427519 -0.0244904" rpy="0 0 0" />
+      <mass value="16.2572" />
+      <inertia ixx="0.061594" ixy="0" ixz="0" iyy="0.061332" iyz="7.70468e-05" izz="0.115921" />
+    </inertial>
+    <!-- Part body -->
+    <visual>
+      <origin xyz="-0.0554285 0.0506235 -0.050117" rpy="0 -0 0" />
+      <geometry>
+        <mesh filename="file://$(find mobile_robot)/meshes/body.stl" />
+      </geometry>
+      <material name="body_material">
+        <color rgba="0.913725 0.647059 0.329412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0554285 0.0506235 -0.050117" rpy="0 -0 0" />
+      <geometry>
+        <mesh filename="file://$(find mobile_robot)/meshes/body.stl" />
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Link frontwheel -->
+  <link name="frontwheel">
+    <inertial>
+      <origin xyz="-0 0 -0" rpy="0 0 0" />
+      <mass value="0.0148723" />
+      <inertia ixx="1.33851e-06" ixy="-0" ixz="-0" iyy="1.33851e-06" iyz="-0" izz="1.33851e-06" />
+    </inertial>
+    <!-- Part frontwheel -->
+    <visual>
+      <origin xyz="0 -0.0912307 0" rpy="3.14159 0 -0" />
+      <geometry>
+        <mesh filename="file://$(find mobile_robot)/meshes/frontwheel.stl" />
+      </geometry>
+      <material name="frontwheel_material">
+        <color rgba="0 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.0912307 0" rpy="3.14159 0 -0" />
+      <geometry>
+        <mesh filename="file://$(find mobile_robot)/meshes/frontwheel.stl" />
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Joint from body to frontwheel -->
+  <joint name="front_wheel_joint" type="fixed">
+    <origin xyz="-0.0554285 -0.0406072 -0.050117" rpy="3.14159 -0 0" />
+    <parent link="body" />
+    <child link="frontwheel" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" />
+  </joint>
+
+  <!-- Link leftwheel -->
+  <link name="leftwheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-09" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+    <!-- Part leftwheel -->
+    <visual>
+      <origin xyz="-0 -0 -0.03" rpy="3.14159 -0 -0" />
+      <geometry>
+        <mesh filename="file://$(find mobile_robot)/meshes/leftwheel.stl" />
+      </geometry>
+      <material name="leftwheel_material">
+        <color rgba="0.972549 0.529412 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 -0 -0.03" rpy="3.14159 -0 -0" />
+      <geometry>
+        <mesh filename="file://$(find mobile_robot)/meshes/leftwheel.stl" />
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Joint from body to leftwheel (Fixed match) -->
+  <joint name="left_wheel_joint" type="continuous">
+    <origin xyz="-0.125429 0.0506235 -0.032117" rpy="1.5708 -0.652666 1.5708" />
+    <parent link="body" />
+    <child link="leftwheel" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" />
+  </joint>
+
+  <!-- Link rightwheel -->
+  <link name="rightwheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-09" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+    <!-- Part rightwheel -->
+    <visual>
+      <origin xyz="0 0 0.03" rpy="0 -0 0" />
+      <geometry>
+        <mesh filename="file://$(find mobile_robot)/meshes/rightwheel.stl" />
+      </geometry>
+      <material name="rightwheel_material">
+        <color rgba="0.768627 0.886275 0.952941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.03" rpy="0 -0 0" />
+      <geometry>
+        <mesh filename="file://$(find mobile_robot)/meshes/rightwheel.stl" />
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Joint from body to rightwheel (Fixed match) -->
+  <joint name="right_wheel_joint" type="continuous">
+    <origin xyz="0.0145715 0.0506235 -0.032117" rpy="1.5708 -0 1.5708" />
+    <parent link="body" />
+    <child link="rightwheel" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" />
+  </joint>
+
+  <!-- Link part_3 (LiDAR) -->
+  <link name="lidar_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-09" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.055" rpy="3.14159 -0 0" />
+      <geometry>
+        <mesh filename="file://$(find mobile_robot)/meshes/part_3.stl" />
+      </geometry>
+      <material name="part_3_material">
+        <color rgba="0.231373 0.380392 0.705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.055" rpy="3.14159 -0 0" />
+      <geometry>
+        <mesh filename="file://$(find mobile_robot)/meshes/part_3.stl" />
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Joint from body to part_3 -->
+  <joint name="lidar_joint" type="fixed">
+    <origin xyz="-0.0554285 0.0506235 0.00488298" rpy="3.14159 -0 0" />
+    <parent link="body" />
+    <child link="lidar_link" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" />
+  </joint>
+
+  <ros2_control name="GazeboSimSystem" type="system">
+    <hardware>
+      <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    </hardware>
+    <joint name="left_wheel_joint">
+      <command_interface name="velocity">
+        <param name="min">-10</param>
+        <param name="max">10</param>
+      </command_interface>
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="right_wheel_joint">
+      <command_interface name="velocity">
+        <param name="min">-10</param>
+        <param name="max">10</param>
+      </command_interface>
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+  </ros2_control>
+
+  <gazebo>
+    <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <ros>
+        <namespace>$(arg namespace)</namespace>
+      </ros>
+      <parameters>$(find gz_ros2_control_demos)/config/diff_drive_controller.yaml</parameters>
+    </plugin>
+  </gazebo>
+
+  <!-- Corrected Gazebo LiDAR reference and names -->
+  <gazebo reference="lidar_link">
+    <sensor name="lidar" type="ray">
+      <pose> 0 0 0 0 0 0 </pose>
+      <visualize>true</visualize>
+      <update_rate>10</update_rate>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>360</samples>
+            <min_angle>-3.14159</min_angle>
+            <max_angle>3.14159</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.3</min>
+          <max>12.0</max>
+        </range>
+      </ray>
+      <plugin name="laser_controller" filename="libgazebo_ros_ray_sensor.so">
+        <ros>
+          <argument>~/out:=scan</argument>
+        </ros>
+        <output_type>sensor_msgs/LaserScan</output_type>
+        <frame_name>lidar_link</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+</robot>
